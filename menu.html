@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기능 선택 | 외국인 경찰 신고 · 범죄예방</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back {
+      font-size: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .header-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: white;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-text-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .header-text-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      flex: 1;
+      padding: 12px 14px 16px;
+      background: #f5f5f5;
+    }
+
+    .lang-info {
+      background: white;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lang-flag {
+      font-size: 1.5rem;
+    }
+
+    .lang-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .func-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .func-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .func-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .func-sub {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .func-btn.help {
+      background: #0055aa;
+      color: white;
+    }
+
+    .func-btn.guide {
+      background: #e7f0ff;
+      color: #003366;
+    }
+
+    .func-btn.google {
+      background: #ffffff;
+      color: #333333;
+      border: 1px solid #dde3f0;
+    }
+
+    .func-arrow {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #888;
+      padding: 8px 10px 12px;
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="back" onclick="history.back()">‹</div>
+      <div class="header-info">
+        <img src="img/jnp-logo.png" alt="전남경찰청" class="logo-small" />
+        <div class="header-text">
+          <span class="header-text-title" id="headerTitle">기능을 선택하세요</span>
+          <span class="header-text-sub" id="headerSub">선택한 언어로 서비스를 이용하세요</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="lang-info" id="langInfo">
+        <!-- JS로 언어 정보 표시 -->
+      </div>
+
+      <div class="func-list">
+        <!-- 1. 경찰 신고 및 상담 지원 -->
+        <button class="func-btn help" id="helpButton">
+          <div class="func-main">
+            <span id="helpTitle">경찰 신고·상담 지원</span>
+            <span class="func-sub" id="helpDesc">
+              경찰과의 소통을 지원합니다.
+            </span>
+          </div>
+          <span class="func-arrow">›</span>
+        </button>
+
+        <!-- 2. 범죄예방 가이드 -->
+        <button class="func-btn guide" id="guideButton">
+          <div class="func-main">
+            <span id="guideTitle">범죄예방 가이드</span>
+            <span class="func-sub" id="guideDesc">
+              한국에서 지켜야 할 기본 법규와 범죄 예방법을 안내합니다.
+            </span>
+          </div>
+          <span class="func-arrow">›</span>
+        </button>
+
+        <!-- 3. 구글 번역기 -->
+        <button class="func-btn google" id="googleButton">
+          <div class="func-main">
+            <span id="googleTitle">구글 번역기</span>
+            <span class="func-sub" id="googleDesc">
+              언어 번역을 지원합니다.
+            </span>
+          </div>
+          <span class="func-arrow">›</span>
+        </button>
+      </div>
+    </main>
+
+    <footer>
+      긴급 상황에서는 즉시 112(범죄·긴급 신고)를 이용해 주세요.
+    </footer>
+  </div>
+
+  <script src="lang-config.js"></script>
+  <script>
+    const code = getSelectedLangCode();
+    const cfg = LANG_CONFIG[code];
+
+    // 상단 헤더 문구 다국어 적용
+    document.getElementById("headerTitle").textContent = cfg.headerTitle;
+    document.getElementById("headerSub").textContent = cfg.headerSub;
+
+    // 선택된 언어 정보
+    const langInfo = document.getElementById("langInfo");
+    langInfo.innerHTML = `
+      <div class="lang-flag">${cfg.flag}</div>
+      <div class="lang-name">${cfg.name}</div>
+    `;
+
+    // 버튼 제목(라벨) 다국어
+    document.getElementById("helpTitle").textContent = cfg.helpLabel;
+    document.getElementById("guideTitle").textContent = cfg.guideLabel;
+    document.getElementById("googleTitle").textContent = cfg.googleLabel;
+
+    // 버튼 설명(본문) 다국어
+    if (cfg.helpDesc) {
+      document.getElementById("helpDesc").textContent = cfg.helpDesc;
+    }
+    if (cfg.guideDesc) {
+      document.getElementById("guideDesc").textContent = cfg.guideDesc;
+    }
+    if (cfg.googleDesc) {
+      document.getElementById("googleDesc").textContent = cfg.googleDesc;
+    }
+
+    // 버튼 클릭 시 링크 열기
+    document.getElementById("helpButton").onclick = () => {
+      window.open(cfg.helpUrl, "_blank");
+    };
+    document.getElementById("guideButton").onclick = () => {
+      window.open(cfg.guideUrl, "_blank");
+    };
+    document.getElementById("googleButton").onclick = () => {
+      window.open(cfg.googleUrl, "_blank");
+    };
+  </script>
+</body>
+</html>
